@@ -1,22 +1,49 @@
-import {View, Text, Image} from 'react-native'
-import React from 'react'
-import {formatCurrency} from "@/lib/utils";
+import { View, Text, Image } from "react-native";
+import React from "react";
+import { formatCurrency } from "@/lib/utils";
 
-const UpcomingSubscriptionCard = ({ name, price, daysLeft, icon, currency }: UpcomingSubscription) => {
-    return (
-        <View className="mr-4 w-44 rounded-2xl border border-black/10 bg-background p-4">
-            <View className="flex-row items-center gap-3">
-                <Image source={icon} className="size-14" />
-                <View>
-                    <Text className="text-lg font-sans-bold">{formatCurrency(price, currency)}</Text>
-                    <Text className="text-sm font-sans-semibold " numberOfLines={1}>
-                        {daysLeft > 1 ? `${daysLeft} days left` : 'Last day'}
-                    </Text>
-                </View>
-            </View>
+const UpcomingSubscriptionCard = ({
+  name,
+  price,
+  daysLeft,
+  icon,
+  currency,
+}: UpcomingSubscription) => {
+  return (
+    <View
+      className="mr-4 rounded-[24px] border border-gray-200 bg-background p-5"
+      style={{
+        width: 180,
+      }}
+    >
+      <View className="flex-row items-center">
+        <Image
+          source={icon}
+          style={{
+            width: 52,
+            height: 52,
+          }}
+        />
 
-            <Text className="mt-2 text-lg font-sans-bold" numberOfLines={1}>{name}</Text>
+        <View className="ml-3 flex-1">
+          <Text className="text-[18px] font-sans-bold text-primary">
+            {formatCurrency(price, currency)}
+          </Text>
+
+          <Text className="mt-1 text-[13px] font-sans-medium text-gray-500">
+            {daysLeft > 1 ? `${daysLeft} days left` : "Last day"}
+          </Text>
         </View>
-    )
-}
-export default UpcomingSubscriptionCard
+      </View>
+
+      <Text
+        numberOfLines={1}
+        className="mt-5 text-[20px] font-sans-bold text-primary"
+      >
+        {name}
+      </Text>
+    </View>
+  );
+};
+
+export default UpcomingSubscriptionCard;

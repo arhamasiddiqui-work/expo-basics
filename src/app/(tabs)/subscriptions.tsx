@@ -3,28 +3,28 @@ import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 import { styled } from "nativewind";
 import { useState } from "react";
 import SubscriptionCard from "@/components/SubscriptionCard";
-import { useSubscriptionStore } from "@/lib/subscriptionStore";
+// import { useSubscriptionStore } from "@/lib/subscriptionStore";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
 const Subscriptions = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const { subscriptions } = useSubscriptionStore();
+  // const { subscriptions } = useSubscriptionStore();
 
-  const filteredSubscriptions = subscriptions.filter(
-    (subscription) =>
-      subscription.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      subscription.category
-        ?.toLowerCase()
-        .includes(searchQuery.toLowerCase()) ||
-      subscription.plan?.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  // const filteredSubscriptions = subscriptions.filter(
+  //   (subscription) =>
+  //     subscription.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  //     subscription.category
+  //       ?.toLowerCase()
+  //       .includes(searchQuery.toLowerCase()) ||
+  //     subscription.plan?.toLowerCase().includes(searchQuery.toLowerCase()),
+  // );
 
   return (
     <SafeAreaView className="flex-1 bg-background">
       <FlatList
-        data={filteredSubscriptions}
+        // data={filteredSubscriptions}
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
           <View className="px-5 pt-5">
