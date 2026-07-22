@@ -11,7 +11,7 @@ const UpcomingSubscriptionCard = ({
 }: UpcomingSubscription) => {
   return (
     <View
-      className="mr-4 rounded-3xl border border-gray-200 bg-background p-5"
+      className="mr-4 rounded-3xl border border-black/20 p-5"
       style={{
         width: 180,
       }}
@@ -20,26 +20,23 @@ const UpcomingSubscriptionCard = ({
         <Image
           source={icon}
           style={{
-            width: 52,
-            height: 52,
+            width: 50,
+            height: 50,
           }}
         />
 
         <View className="ml-3 flex-1">
-          <Text className="text-lg font-sans-bold text-primary">
+          <Text className="text-lg font-sans-bold ">
             {formatCurrency(price, currency)}
           </Text>
 
-          <Text className="mt-1 text-sm font-sans-medium text-gray-500">
+          <Text className="mt-1 text-sm font-sans-medium text-black/70">
             {daysLeft > 1 ? `${daysLeft} days left` : "Last day"}
           </Text>
         </View>
       </View>
 
-      <Text
-        numberOfLines={1}
-        className="mt-5 text-xl font-sans-bold text-primary"
-      >
+      <Text numberOfLines={1} className="mt-5 text-xl font-sans-bold">
         {name}
       </Text>
     </View>

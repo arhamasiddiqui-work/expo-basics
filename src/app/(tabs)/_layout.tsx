@@ -2,29 +2,26 @@ import { Tabs } from "expo-router";
 import { View, Image } from "react-native";
 import { tabs } from "@/constants/data";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { colors } from "@/constants/theme";
 
-const TabIcon = ({
-  focused,
-  icon,
-}: TabIconProps) => {
+const TabIcon = ({ focused, icon }: TabIconProps) => {
   return (
     <View className="items-center justify-center">
       <View
         className={`items-center justify-center rounded-full ${
-          focused ? "bg-amber-400" : ""
+          focused ? "bg-amber-500/95" : ""
         }`}
         style={{
-          width: 52,
-          height: 52,
+          width: 38,
+          height: 38,
         }}
       >
         <Image
           source={icon}
           resizeMode="contain"
           style={{
-            width: 22,
-            height: 22,
-            tintColor: "#FFFFFF",
+            width: 32,
+            height: 29,
           }}
         />
       </View>
@@ -40,27 +37,20 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarShowLabel: false,
-
         tabBarStyle: {
           position: "absolute",
-          left: 20,
-          right: 20,
-          bottom: Math.max(insets.bottom, 20),
-
-          height: 72,
-
-          borderRadius: 36,
-
-          backgroundColor: "#171717",
-
-          borderTopWidth: 0,
-
+          bottom: Math.max(insets.bottom, 10),
+          height: 60,
+          marginHorizontal: 20,
+          borderRadius: 40,
+          backgroundColor: colors.primary,
           elevation: 0,
-          shadowOpacity: 0,
         },
-
         tabBarItemStyle: {
-          justifyContent: "center",
+          paddingVertical: 10,
+        },
+        tabBarIconStyle: {
+          height: 20,
           alignItems: "center",
         },
       }}
@@ -72,10 +62,7 @@ export default function TabLayout() {
           options={{
             title: tab.title,
             tabBarIcon: ({ focused }) => (
-              <TabIcon
-                focused={focused}
-                icon={tab.icon}
-              />
+              <TabIcon focused={focused} icon={tab.icon} />
             ),
           }}
         />
