@@ -8,7 +8,7 @@ const ListHeading = ({ title }: ListHeadingProps) => {
       </Text>
 
       <TouchableOpacity className="rounded-full border border-gray-300 bg-white px-5 py-2">
-        <Text className="text-[15px] font-sans-semibold text-primary">
+        <Text className="text-2xl font-sans-semibold text-primary">
           View all
         </Text>
       </TouchableOpacity>
