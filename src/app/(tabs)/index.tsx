@@ -10,18 +10,26 @@ import {
 import { icons } from "@/constants/icons";
 import images from "@/constants/images";
 import { formatCurrency } from "@/lib/utils";
+import { useUser } from "@clerk/expo";
 import dayjs from "dayjs";
 import { styled } from "nativewind";
+import { usePostHog } from "posthog-react-native";
 import { useState } from "react";
 import { FlatList, Image, Pressable, Text, View } from "react-native";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
-
 const SafeAreaView = styled(RNSafeAreaView);
 
 export default function App() {
+  const { user } = useUser();
+  const posthog = usePostHog();
   const [expandedSubscriptionId, setExpandedSubscriptionId] = useState<
     string | null
   >(null);
+  const displayName =
+    user?.firstName ||
+    user?.fullName ||
+    user?.emailAddresses[0]?.emailAddress ||
+    "User";
 
   return (
     <SafeAreaView className="flex-1 bg-amber-100/70" style={{ padding: 10 }}>
@@ -33,7 +41,9 @@ export default function App() {
             <View className="mb-8 flex-row items-center justify-between">
               <View className="flex-row items-center">
                 <Image
-                  source={images.avatar}
+                  source={
+                    user?.imageUrl ? { uri: user.imageUrl } : images.avatar
+                  }
                   style={{
                     width: 60,
                     height: 60,
@@ -42,7 +52,7 @@ export default function App() {
                 />
 
                 <Text className="ml-2 text-lg font-sans-bold">
-                  {HOME_USER.name}
+                  {displayName}
                 </Text>
               </View>
 

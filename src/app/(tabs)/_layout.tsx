@@ -1,9 +1,9 @@
-import { Tabs } from "expo-router";
+import { Redirect, Tabs } from "expo-router";
 import { Image, View } from "react-native";
-// import { tabs } from "@/constants/data";
 import { tabs } from "@/constants/data";
 import { colors } from "@/constants/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAuth } from "@clerk/expo";
 
 const TabIcon = ({ focused, icon }: TabIconProps) => {
   return (
@@ -30,8 +30,19 @@ const TabIcon = ({ focused, icon }: TabIconProps) => {
   );
 };
 
-export default function TabLayout() {
+const TabLayout = () => {
+  const { isSignedIn, isLoaded } = useAuth();
   const insets = useSafeAreaInsets();
+
+  // Wait for auth to load before rendering anything
+  if (!isLoaded) {
+    return null;
+  }
+
+  // Redirect to sign-in if user is not authenticated
+  if (!isSignedIn) {
+    return <Redirect href="/(auth)/sign-in" />;
+  }
 
   return (
     <Tabs
@@ -70,4 +81,6 @@ export default function TabLayout() {
       ))}
     </Tabs>
   );
-}
+};
+
+export default TabLayout;
