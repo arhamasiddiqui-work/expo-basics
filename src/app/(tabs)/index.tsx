@@ -24,25 +24,27 @@ export default function App() {
   >(null);
 
   return (
-    <SafeAreaView
-      className="flex-1 bg-background"
-    >
+    <SafeAreaView className="flex-1 bg-background px-5 pt-3">
       <FlatList
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingBottom: 30,
+        }}
         ListHeaderComponent={() => (
           <>
-            <View className="mb-7 flex flex-row items-center justify-between">
+            {/* Header */}
+            <View className="mb-8 flex-row items-center justify-between">
               <View className="flex-row items-center">
                 <Image
                   source={images.avatar}
-                  className="rounded-full"
                   style={{
-                    width: 60,
-                    height: 60,
+                    width: 58,
+                    height: 58,
                     borderRadius: 29,
                   }}
                 />
-                <Text className="ml-4 flex-1 text-[23px] font-sans-bold text-primary">
+
+                <Text className="ml-4 text-2xl font-sans-bold text-primary">
                   {HOME_USER.name}
                 </Text>
               </View>
@@ -50,8 +52,8 @@ export default function App() {
               <Pressable
                 className="items-center justify-center rounded-full border border-gray-300 bg-white"
                 style={{
-                  width: 50,
-                  height: 50,
+                  width: 52,
+                  height: 52,
                 }}
               >
                 <Image
@@ -64,28 +66,30 @@ export default function App() {
               </Pressable>
             </View>
 
+            {/* Balance Card */}
             <View
-              className="mb-8 rounded-[30px] bg-accent px-6 py-7"
+              className="mb-8 rounded-3xl bg-accent px-6 py-6"
               style={{
-                minHeight: 60,
+                height: 180,
               }}
             >
-              <Text className="text-lg font-sans-semibold text-white/80">
+              <Text className="text-lg font-sans-medium text-white/80">
                 Balance
               </Text>
 
               <View className="mt-auto flex-row items-end justify-between">
-                <Text className="text-[36px] font-sans-extrabold text-white">
+                <Text className="text-4xl font-sans-extrabold text-white">
                   {formatCurrency(HOME_BALANCE.amount)}
                 </Text>
 
-                <Text className="text-lg font-sans-semibold text-white">
+                <Text className="pb-1 text-lg font-sans-semibold text-white">
                   {dayjs(HOME_BALANCE.nextRenewalDate).format("MM/DD")}
                 </Text>
               </View>
             </View>
 
-            <View className="mb-6">
+            {/* Upcoming */}
+            <View className="mb-7">
               <ListHeading title="Upcoming" />
 
               <FlatList
@@ -97,11 +101,12 @@ export default function App() {
                 )}
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{
-                  paddingVertical: 6,
+                  paddingVertical: 4,
                 }}
               />
             </View>
 
+            {/* All Subscriptions */}
             <ListHeading title="All Subscriptions" />
           </>
         )}
@@ -118,7 +123,7 @@ export default function App() {
             }
           />
         )}
-        ItemSeparatorComponent={() => <View className="h-4" />}
+        ItemSeparatorComponent={() => <View className="h-5" />}
       />
     </SafeAreaView>
   );

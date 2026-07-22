@@ -25,31 +25,36 @@ const SubscriptionCard = ({
   return (
     <Pressable
       onPress={onPress}
-      className={`rounded-2xl p-5 ${
+      className={`rounded-3xl p-5 ${
         expanded ? "bg-[#18181B]" : "bg-[#F3C649]"
       }`}
       style={!expanded && color ? { backgroundColor: color } : undefined}
     >
       {/* Primary Card View */}
       <View className="flex-row items-center justify-between">
-        <View className="flex-1 flex-row items-center gap-3.5">
+        <View className="flex-1 flex-row items-center gap-4">
           <Image
             source={icon}
-            className="rounded-xl"
-            style={{ width: 48, height: 48 }}
+            className="rounded-2xl"
+            style={{
+              width: 52,
+              height: 52,
+            }}
           />
+
           <View className="flex-1">
             <Text
               numberOfLines={1}
-              className={`font-sans-bold text-lg ${
+              className={`text-lg font-sans-bold ${
                 expanded ? "text-white" : "text-black"
               }`}
             >
               {name}
             </Text>
+
             <Text
               numberOfLines={1}
-              className={`font-sans-medium text-sm ${
+              className={`mt-1 text-sm font-sans-medium ${
                 expanded ? "text-stone-400" : "text-black/60"
               }`}
             >
@@ -60,16 +65,17 @@ const SubscriptionCard = ({
           </View>
         </View>
 
-        <View className="ml-3 items-end">
+        <View className="ml-4 items-end">
           <Text
-            className={`font-sans-bold text-lg ${
+            className={`text-lg font-sans-bold ${
               expanded ? "text-white" : "text-black"
             }`}
           >
             {formatCurrency(price, currency)}
           </Text>
+
           <Text
-            className={`font-sans-medium text-xs ${
+            className={`mt-1 text-xs font-sans-medium ${
               expanded ? "text-stone-400" : "text-black/60"
             }`}
           >
@@ -80,30 +86,33 @@ const SubscriptionCard = ({
 
       {/* Expanded Accordion View */}
       {expanded && (
-        <View className="mt-4 gap-2.5 border-t border-stone-800 pt-4">
+        <View className="mt-5 gap-3 border-t border-stone-800 pt-5">
           <View className="flex-row justify-between">
-            <Text className="font-sans-medium text-sm text-stone-400">
+            <Text className="text-sm font-sans-medium text-stone-400">
               Payment:
             </Text>
-            <Text className="font-sans-bold text-sm text-white">
+
+            <Text className="text-sm font-sans-bold text-white">
               {paymentMethod?.trim() ?? "Not provided"}
             </Text>
           </View>
 
           <View className="flex-row justify-between">
-            <Text className="font-sans-medium text-sm text-stone-400">
+            <Text className="text-sm font-sans-medium text-stone-400">
               Category:
             </Text>
-            <Text className="font-sans-bold text-sm text-white">
+
+            <Text className="text-sm font-sans-bold text-white">
               {(category?.trim() || plan?.trim()) ?? "Not provided"}
             </Text>
           </View>
 
           <View className="flex-row justify-between">
-            <Text className="font-sans-medium text-sm text-stone-400">
+            <Text className="text-sm font-sans-medium text-stone-400">
               Started:
             </Text>
-            <Text className="font-sans-bold text-sm text-white">
+
+            <Text className="text-sm font-sans-bold text-white">
               {startDate
                 ? formatSubscriptionDateTime(startDate)
                 : "Not provided"}
@@ -111,10 +120,11 @@ const SubscriptionCard = ({
           </View>
 
           <View className="flex-row justify-between">
-            <Text className="font-sans-medium text-sm text-stone-400">
+            <Text className="text-sm font-sans-medium text-stone-400">
               Renewal date:
             </Text>
-            <Text className="font-sans-bold text-sm text-white">
+
+            <Text className="text-sm font-sans-bold text-white">
               {renewalDate
                 ? formatSubscriptionDateTime(renewalDate)
                 : "Not provided"}
@@ -122,10 +132,11 @@ const SubscriptionCard = ({
           </View>
 
           <View className="flex-row justify-between">
-            <Text className="font-sans-medium text-sm text-stone-400">
+            <Text className="text-sm font-sans-medium text-stone-400">
               Status:
             </Text>
-            <Text className="font-sans-bold text-sm text-white">
+
+            <Text className="text-sm font-sans-bold text-white">
               {status ? formatStatusLabel(status) : "Not provided"}
             </Text>
           </View>

@@ -11,7 +11,7 @@ const UpcomingSubscriptionCard = ({
 }: UpcomingSubscription) => {
   return (
     <View
-      className="mr-4 rounded-[24px] border border-gray-200 bg-background p-5"
+      className="mr-4 rounded-3xl border border-gray-200 bg-background p-5"
       style={{
         width: 180,
       }}
@@ -26,11 +26,11 @@ const UpcomingSubscriptionCard = ({
         />
 
         <View className="ml-3 flex-1">
-          <Text className="text-[18px] font-sans-bold text-primary">
+          <Text className="text-lg font-sans-bold text-primary">
             {formatCurrency(price, currency)}
           </Text>
 
-          <Text className="mt-1 text-[13px] font-sans-medium text-gray-500">
+          <Text className="mt-1 text-sm font-sans-medium text-gray-500">
             {daysLeft > 1 ? `${daysLeft} days left` : "Last day"}
           </Text>
         </View>
@@ -38,7 +38,7 @@ const UpcomingSubscriptionCard = ({
 
       <Text
         numberOfLines={1}
-        className="mt-5 text-[20px] font-sans-bold text-primary"
+        className="mt-5 text-xl font-sans-bold text-primary"
       >
         {name}
       </Text>
