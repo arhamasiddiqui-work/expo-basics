@@ -38,7 +38,7 @@ export default function App() {
         ListHeaderComponent={() => (
           <>
             {/* Header */}
-            <View className="mb-8 flex-row items-center justify-between">
+            <View className="mb-4 flex-row items-center justify-between">
               <View className="flex-row items-center">
                 <Image
                   source={

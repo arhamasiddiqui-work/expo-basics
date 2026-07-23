@@ -5,7 +5,7 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 const Insights = () => {
     return (
-        <SafeAreaView className="flex-1  p-5">
+        <SafeAreaView className="flex-1 bg-amber-100/70" style={{padding: 13}}>
             <Text>Insights</Text>
         </SafeAreaView>
     )

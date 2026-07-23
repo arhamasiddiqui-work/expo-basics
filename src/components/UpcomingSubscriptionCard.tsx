@@ -22,6 +22,7 @@ const UpcomingSubscriptionCard = ({
             width: 50,
             height: 50,
           }}
+          
         />
 
         <View className="ml-3 flex-1">

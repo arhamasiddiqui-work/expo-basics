@@ -31,12 +31,12 @@ const Settings = () => {
   const email = user?.emailAddresses[0]?.emailAddress;
 
   return (
-    <SafeAreaView className="flex-1 bg-amber-100/70">
+    <SafeAreaView className="flex-1 bg-amber-100/70 " style={{padding: 13}}>
       <Text className="text-3xl font-sans-bold  mb-6">Settings</Text>
 
       {/* User Profile Section */}
-      <View className="mt-8 rounded-3xl border p-5 mb-5">
-        <View className="flex-row items-center gap-4 mb-4">
+      <View className="mt-8 rounded-3xl border  border-black/20 bg-amber-100/30 p-5">
+        <View className="flex-row items-center gap-4 ">
           <Image
             source={user?.imageUrl ? { uri: user.imageUrl } : images.avatar}
             className="size-16 rounded-full"
@@ -51,11 +51,11 @@ const Settings = () => {
       </View>
 
       {/* Account Section */}
-      <View className=" mt-8 rounded-3xl border p-5 mb-5">
-        <Text className="text-base font-sans-semibold  mb-3">Account</Text>
+      <View className=" mt-8 rounded-3xl border border-black/20 bg-amber-100/30 p-5 mb-5">
+        <Text className="text-base font-sans-semibold mb-3">Account Details:</Text>
         <View className="gap-2">
           <View className="flex-row justify-between items-center py-2">
-            <Text className="text-sm font-sans-medium ">Account ID</Text>
+            <Text className="text-sm font-sans-medium text-neutral-800">Account ID</Text>
             <Text
               className="text-sm font-sans-medium "
               numberOfLines={1}
@@ -65,7 +65,7 @@ const Settings = () => {
             </Text>
           </View>
           <View className="flex-row justify-between items-center py-2">
-            <Text className="text-sm font-sans-medium text-muted-foreground">
+            <Text className="text-sm font-sans-medium text-neutral-800">
               Joined
             </Text>
             <Text className="text-sm font-sans-medium text-primary">
@@ -79,7 +79,7 @@ const Settings = () => {
 
       {/* Sign Out Button */}
       <Pressable
-        className="mt-1 items-center rounded-2xl bg-amber-100/70 py-4 "
+        className="mt-1 items-center rounded-2xl bg-orange-500 py-4  "
         onPress={handleSignOut}
       >
         <Text className=" text-base font-sans-bold text-white">Sign Out</Text>
